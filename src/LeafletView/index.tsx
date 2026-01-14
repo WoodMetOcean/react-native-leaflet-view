@@ -254,10 +254,10 @@ const LeafletView: React.FC<LeafletViewProps> = ({
     if (!initialized) {
       return;
     }
-    if (injectedJavaScript?.length > 0) {
+
+    if (typeof injectedJavaScript === 'string' && injectedJavaScript.length > 0) {
       webViewRef.current?.injectJavaScript(injectedJavaScript);
     }
-
    
   }, [initialized, injectedJavaScript]);
 
